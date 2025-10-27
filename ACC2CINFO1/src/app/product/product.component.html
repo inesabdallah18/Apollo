@@ -1,0 +1,31 @@
+<<<<<<< HEAD
+=======
+<p>repture de stock : {{getStock()}}</p>
+
+<label>
+  search by price
+</label>
+<a routerLink="/add-product">add product</a>
+<input type="text" class="form-control" [(ngModel)]="priceMax">
+<div class="row">
+    <div class="col-md-4" *ngFor="let p of Product">
+        <ng-container *ngIf="p.price> priceMax || priceMax==null">
+
+            <div class="card" style="width: 18rem;">
+                <img class="card-img-top" src="{{p.image}}" alt="Card image cap">
+                <div class="card-body">
+                    <h5 class="card-title">title : {{p.title}}</h5>
+                    <p class="card-text"> Price : {{p.price}}</p>
+                    <p class="card-text"> Quantity : {{p.quantity}} </p>
+                    <button class="btn btn-primary" (click)="buy(p.id)" [disabled]="p.quantity==0">buy</button>
+                    <button class="btn btn-primary" [routerLink]="['/detail',p.id]">Detail</button>
+                    <button class="btn btn-danger" (click)="delete(p.id)">delete</button>
+
+                </div>
+            </div>
+
+        </ng-container>
+    </div>
+
+</div>
+>>>>>>> ea95fd9c2910808f40e98d60a78f50e2562d919d
